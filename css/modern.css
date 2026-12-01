@@ -1,0 +1,220 @@
+/* CLYD3 / Design evolution 01
+   Scoped by page. Existing data, animation, theme and navigation logic remain intact.
+   The pitch and record illustrations are decorative, not data visualizations. */
+@media screen {
+  :is(.clyd3-home,.clyd3-atlas,.clyd3-fut) {
+    --modern-radius: 18px;
+    --modern-surface: color-mix(in srgb, var(--ink) 3%, var(--paper));
+    --modern-border: color-mix(in srgb, var(--ink) 17%, var(--paper));
+    --modern-ease: cubic-bezier(.22,.61,.36,1);
+  }
+  :is(.clyd3-home,.clyd3-atlas,.clyd3-fut) :is(a,button,input,select,[tabindex="0"]):focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 4px;
+  }
+
+  /* Homepage: one clear navigation row and full-width project gallery. */
+  .clyd3-home .site-header {
+    grid-template-columns: minmax(0,1fr) auto auto auto;
+    align-items: center;
+    gap: clamp(16px,1.6vw,36px);
+    min-height: 84px;
+  }
+  .clyd3-home .site-header .brand { grid-column: 1; grid-row: 1; }
+  .clyd3-home .site-header .toronto-signal { grid-column: 2; grid-row: 1; }
+  .clyd3-home .site-header .header-status { grid-column: 3; grid-row: 1; }
+  .clyd3-home .site-header .primary-nav { grid-column: 4; grid-row: 1; justify-self: end; }
+  .clyd3-home .primary-nav { gap: clamp(13px,1.35vw,28px); white-space: nowrap; }
+  .clyd3-home .site-header .theme-toggle { min-height: 40px; }
+  .clyd3-home .site-header .header-status { white-space: nowrap; }
+  .clyd3-home .hero {
+    grid-template-areas: "copy visual" "projects projects" "meta meta";
+    grid-template-rows: auto auto auto;
+    grid-template-columns: minmax(0,1.12fr) minmax(0,.88fr);
+    gap: clamp(32px,4vw,76px);
+    align-items: center;
+    min-height: auto;
+    padding-top: clamp(48px,6vw,100px);
+    padding-bottom: 26px;
+  }
+  .clyd3-home .hero-copy { grid-area: copy; max-width: 100%; min-width: 0; }
+  .clyd3-home .hero-visual { grid-area: visual; width: min(100%,680px); justify-self: center; margin: 0; }
+  .clyd3-home .hero-meta { grid-area: meta; margin-top: 0; }
+  .clyd3-home .hero h1 {
+    max-width: 100%;
+    font-size: clamp(56px,5.6vw,116px);
+    line-height: .97;
+    letter-spacing: -.055em;
+    text-wrap: balance;
+  }
+  .clyd3-home .hero-serif { font-weight: 300; line-height: 1.04; }
+  .clyd3-home .hero-intro {
+    margin-top: 24px;
+    max-width: 52ch;
+    font-size: clamp(18px,1.3vw,23px) !important;
+    line-height: 1.55;
+  }
+  .clyd3-home .hero-actions { margin-top: 26px; gap: 18px 24px; }
+  .clyd3-home .hero-actions .text-link:first-child {
+    min-height: 44px; padding: 12px 18px; border: 1px solid var(--ink);
+    border-radius: 999px; background: var(--ink); color: var(--paper);
+    transition: background 200ms ease,color 200ms ease,border-color 200ms ease;
+  }
+  .clyd3-home .hero-actions .text-link:first-child:hover {
+    background: var(--teal); border-color: var(--teal); color: #fff;
+  }
+  html[data-theme="dark"] .clyd3-home .hero-actions .text-link:first-child:hover { color: #101210; }
+  .clyd3-home .hero-actions .muted { align-self: center; }
+  .clyd3-home .signal-field { background: radial-gradient(circle, color-mix(in srgb,var(--teal) 6%,transparent),transparent 65%); }
+  .clyd3-home .signal-label { opacity: .9; }
+  .clyd3-home .system-launch-stack { grid-area: projects; width: 100%; min-width: 0; margin: 0; }
+  .clyd3-home .system-launch-intro {
+    grid-template-columns: 1fr minmax(0,1fr);
+    align-items: end; gap: 20px; padding: 0 0 18px;
+  }
+  .clyd3-home .system-launch-kicker {
+    color: var(--ink); font: 500 clamp(23px,2.4vw,38px)/1.1 'Ubuntu',sans-serif !important;
+    text-transform: none; letter-spacing: -.035em;
+  }
+  .clyd3-home .system-launch-explainer { justify-self: end; max-width: 58ch; }
+  .clyd3-home .system-launch-grid { gap: clamp(14px,1.4vw,24px); margin-top: 18px; }
+  .clyd3-home .system-launch-button {
+    --project-accent: var(--teal);
+    min-height: clamp(210px,17vw,280px); padding: clamp(22px,2.1vw,34px);
+    border: 1px solid var(--modern-border); border-radius: var(--modern-radius);
+    background-color: var(--modern-surface);
+    background-image: linear-gradient(135deg,color-mix(in srgb,var(--project-accent) 5%,transparent),transparent 60%);
+    box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; isolation: isolate;
+  }
+  .clyd3-home .music-launch-button { --project-accent: var(--crimson); }
+  .clyd3-home .system-launch-button:hover,.clyd3-home .system-launch-button:focus-visible {
+    border-color: var(--project-accent); transform: translateY(-3px);
+  }
+  .clyd3-home .system-launch-title { font-size: clamp(22px,2vw,36px); font-weight: 500; max-width: 75%; position: relative; }
+  .clyd3-home .system-launch-copy { max-width: min(64%,44ch); position: relative; }
+  .clyd3-home .system-launch-meta { margin-bottom: 24px; }
+  .clyd3-home .system-launch-cta { margin-top: auto; padding-top: 22px; color: var(--ink); position: relative; }
+  .clyd3-home .project-illustration {
+    position: absolute; pointer-events: none; right: 10px; bottom: 16px;
+    width: 31%; height: auto; color: var(--project-accent); opacity: .62;
+    z-index: -1;
+  }
+  .clyd3-home .system-launch-accent { background: var(--project-accent); left: clamp(22px,2.1vw,34px); }
+  .clyd3-home .system-launch-button:hover .system-launch-accent { width: 25%; }
+  .clyd3-home .index-section,.clyd3-home .work-section {
+    padding-block: clamp(72px,7vw,144px);
+  }
+  .clyd3-home .section-heading { margin-bottom: clamp(32px,4vw,60px); }
+  .clyd3-home .constellation-node { border-radius: 14px; }
+  .clyd3-home .work-node-title { line-height: 1.04; }
+  .clyd3-home .work-node-description { font-family: 'Ubuntu',sans-serif; letter-spacing: normal; line-height: 1.45; }
+  .clyd3-home .work-node-topline,.clyd3-home .work-node-tag { font-size: 10px; }
+  .clyd3-home .statement-copy .statement-lead { font-size: clamp(36px,4vw,76px) !important; line-height: 1.08; }
+  .clyd3-home .statement-copy p:not(.statement-lead) { font-size: clamp(28px,3vw,58px) !important; line-height: 1.16; }
+  .clyd3-home .coming-grid { min-height: auto; padding-block: clamp(64px,7vw,140px); }
+  .clyd3-home .coming-grid .coming-panel { min-height: 360px; }
+  .clyd3-home .coming-grid:has(.coming-panel:hover) .coming-panel:not(:hover) { opacity: .85; }
+  .clyd3-home .site-footer .footer-links a { color: #ccc9c1; font-size: 12px; }
+  .clyd3-home .site-footer .footer-links a:hover,.clyd3-home .site-footer .footer-links a:focus-visible { color: #fff; }
+
+  @media (min-width:1800px) {
+    .clyd3-home .section-shell,.clyd3-home .site-header,.clyd3-home .site-footer,.clyd3-home .coming-grid {
+      width: min(92vw,3000px); max-width: 3000px;
+    }
+    .clyd3-home .hero h1 { font-size: clamp(100px,5.4vw,162px); }
+    .clyd3-home .hero-visual { width: min(100%,880px); }
+    .clyd3-home .hero .signal-core.sharingan-core { width: clamp(124px,5vw,150px); }
+    .clyd3-home .system-launch-button { min-height: 260px; }
+    .clyd3-home .constellation-stage { width: min(100%,1400px); height: 740px; }
+    .clyd3-home .constellation-node { width: 300px; }
+    .clyd3-home .constellation-stage::before { width: 620px; height: 580px; }
+    .clyd3-home .constellation-stage::after { width: 390px; height: 410px; }
+    .clyd3-home .constellation-node p { max-width: 260px; }
+    .clyd3-home .work-node { width: min(36%,640px); }
+    .clyd3-home .work-node--creative { width: min(33%,570px); }
+    .clyd3-home .work-field { min-height: 820px; }
+  }
+  @media (min-width:761px) and (max-width:1400px) {
+    .clyd3-home .site-header { grid-template-columns: minmax(0,1fr) auto auto; gap: 14px; }
+    .clyd3-home .site-header .header-status { display: none; }
+    .clyd3-home .site-header .primary-nav { grid-column: 3; }
+  }
+  @media (min-width:761px) and (max-width:1020px) {
+    .clyd3-home .toronto-signal :is(.toronto-signal-city,.toronto-signal-condition,.toronto-signal-divider,.toronto-signal-weather) { display: none; }
+    .clyd3-home .primary-nav { gap: 10px; }
+    .clyd3-home .primary-nav a span { display: none; }
+  }
+  @media (max-width:1050px) {
+    .clyd3-home .hero { grid-template-areas: "copy" "projects" "visual" "meta"; grid-template-columns: minmax(0,1fr); gap: 36px; }
+    .clyd3-home .hero h1 { max-width: 14ch; font-size: clamp(52px,8vw,88px); }
+    .clyd3-home .hero-visual { width: min(78vw,480px); }
+  }
+  @media (max-width:760px) {
+    .clyd3-home .site-header { grid-template-columns: minmax(0,1fr) auto auto; min-height: 72px; gap: 10px; }
+    .clyd3-home .site-header .header-status { display: none; }
+    .clyd3-home .site-header .menu-toggle { grid-column: 3; grid-row: 1; min-height: 44px; }
+    .clyd3-home .site-header .primary-nav { grid-column: 1 / -1; top: 100%; justify-self: stretch; white-space: normal; }
+    .clyd3-home .primary-nav:not(.open) { visibility: hidden; }
+    .clyd3-home .primary-nav.open { visibility: visible; }
+    .clyd3-home .hero { padding-top: 42px; gap: 30px; }
+    .clyd3-home .hero h1 { font-size: clamp(44px,10.7vw,75px); max-width: 100%; text-wrap: wrap; }
+    .clyd3-home .hero-intro { font-size: 18px !important; }
+    .clyd3-home .system-launch-intro { grid-template-columns: minmax(0,1fr); gap: 8px; }
+    .clyd3-home .system-launch-explainer { justify-self: start; }
+    .clyd3-home .system-launch-grid { grid-template-columns: minmax(0,1fr); }
+    .clyd3-home .system-launch-title { max-width: 80%; }
+    .clyd3-home .system-launch-copy { max-width: 75%; }
+    .clyd3-home .project-illustration { width: 24%; right: 8px; opacity: .48; }
+    .clyd3-home .coming-grid .coming-panel { min-height: 0; }
+    .clyd3-home .site-footer { grid-template-columns: minmax(0,1fr); }
+  }
+  @media (max-width:380px) {
+    .clyd3-home .site-header .toronto-signal { display: none; }
+    .clyd3-home .site-header { grid-template-columns: minmax(0,1fr) auto; }
+    .clyd3-home .site-header .menu-toggle { grid-column: 2; }
+    .clyd3-home .system-launch-copy,.clyd3-home .system-launch-title { max-width: 100%; }
+    .clyd3-home .project-illustration { opacity: .16; }
+  }
+
+  /* Project dashboards: readable editorial type, restrained panel geometry. */
+  .clyd3-atlas .section-heading h2,.clyd3-fut .section-heading h2 { letter-spacing: -.04em; line-height: 1.06; }
+  .clyd3-atlas :is(.feature-card,.chart-card,.era-card,.track-card,.love-method-card),
+  .clyd3-fut :is(.panel,.kpi,.legend-feature,.c99) {
+    border-radius: 14px;
+    border-color: var(--modern-border);
+    box-shadow: none;
+  }
+  .clyd3-atlas .track-grid { gap: 16px; }
+  .clyd3-atlas .track-card { min-height: 290px; }
+  .clyd3-atlas .track-card h3 { font-size: clamp(23px,2vw,32px); line-height: 1.15; }
+  .clyd3-atlas .track-card .artist { font-size: 15px; line-height: 1.4; }
+  .clyd3-atlas .track-card .love-detail,.clyd3-atlas .track-meta {
+    font: 400 14px/1.55 'Ubuntu',Arial,sans-serif;
+    letter-spacing: normal;
+  }
+  .clyd3-atlas .track-meta { font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .clyd3-atlas .love-score b { font-size: clamp(42px,3vw,56px); font-weight: 400; }
+  .clyd3-atlas .love-score small,.clyd3-atlas .track-rank { font-size: 10px; }
+  .clyd3-atlas :is(.feature-card > p,.era-card p,.platform-card > p,.section-heading > p,.love-method-card p) { font-size: 15px; line-height: 1.6; }
+  .clyd3-atlas .kpi-card small,.clyd3-atlas .kpi-card span { font-size: 12px; }
+  .clyd3-atlas :is(.clean-table,.data-table,.love-table) :is(th,td),
+  .clyd3-fut .table-wrap :is(th,td) { font-size: 13px; line-height: 1.45; }
+  .clyd3-fut .sidebar .nav a { font: 500 13px/1.4 'Ubuntu',sans-serif; letter-spacing: 0; text-transform: none; }
+  .clyd3-fut :is(.hero-copy p,.depth-summary p,.endgame-callout p,.dna-card p) {
+    font: 400 14px/1.6 'Ubuntu',Arial,sans-serif;
+  }
+  .clyd3-fut .panel-head h3 { font-size: 20px; }
+  .clyd3-fut :is(.bar-name,.bar-value,.depth-value,.rank-item small,.market-item small) { font-size: 12px; }
+  .clyd3-fut .player-sub { font-size: 11px; line-height: 1.4; }
+  .clyd3-fut :is(.metric-switch button,.depth-toggle button,.pager button) { font-size: 11px; }
+  @media (min-width:1800px) {
+    .clyd3-atlas .section-shell,.clyd3-atlas .site-header,.clyd3-atlas .footer { width: min(94vw,2800px); max-width: 2800px; }
+    .clyd3-atlas .hero h1 { font-size: clamp(108px,5.6vw,152px); }
+    .clyd3-atlas .hero-orbit { width: min(100%,760px); }
+    .clyd3-fut main { max-width: 2800px; padding-inline: clamp(44px,3vw,96px); }
+    .clyd3-fut .app { grid-template-columns: 280px minmax(0,1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .clyd3-home .system-launch-button:hover,.clyd3-home .system-launch-button:focus-visible { transform: none; }
+  }
+}

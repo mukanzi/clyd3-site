@@ -27,7 +27,7 @@
     <link rel="stylesheet" href="css/refinements.css">
     <link rel="stylesheet" href="css/liquid-glass.css">
     <link rel="stylesheet" href="css/work-field.css">
-    <link rel="stylesheet" href="css/site-hardening.css?v=2">
+    <link rel="stylesheet" href="css/site-hardening.css?v=3">
     <style>
         /* Isolated Sharingan component. Intentionally kept here so it cannot
            leak styles into the rest of the CLYD3 typography/layout system. */
@@ -116,8 +116,9 @@
     </style>
     <link rel="stylesheet" href="css/site-accessibility.css?v=1">
     <link rel="stylesheet" href="css/featured-projects.css?v=1">
+  <link rel="stylesheet" href="css/modern.css?v=1">
 </head>
-<body>
+<body class="clyd3-home">
     <a class="skip-link" href="#top">Skip to main content</a>
     <div class="page-grid" aria-hidden="true"></div>
 
@@ -161,34 +162,6 @@
                     <a class="text-link" href="#lab">Explore the projects <span aria-hidden="true">↘</span></a>
                     <a class="text-link muted" href="#about">About this space <span>→</span></a>
                 </div>
-                <section id="lab" class="system-launch-stack" aria-labelledby="projects-heading">
-                    <div class="system-launch-intro">
-                        <h2 class="system-launch-kicker" id="projects-heading">Featured projects</h2>
-                        <p class="system-launch-explainer">Explore a football club through player data and a decade of listening through music rankings.</p>
-                    </div>
-                    <div class="system-launch-grid">
-                        <a class="system-launch-button fut-launch-button" href="fut/">
-                            <span class="system-launch-accent" aria-hidden="true"></span>
-                            <span class="system-launch-meta">
-                                <span class="system-launch-index">08 / Football data</span>
-                                <span class="system-launch-arrow" aria-hidden="true">→</span>
-                            </span>
-                            <strong class="system-launch-title">FUT Club Intelligence</strong>
-                            <span class="system-launch-copy">Explore 489 FUT players through usage, performance, evolution paths, squad depth and club-wide patterns.</span>
-                            <span class="system-launch-cta">Open system</span>
-                        </a>
-                        <a class="system-launch-button music-launch-button" href="music/">
-                            <span class="system-launch-accent" aria-hidden="true"></span>
-                            <span class="system-launch-meta">
-                                <span class="system-launch-index system-launch-index--music">09 / Music data</span>
-                                <span class="system-launch-arrow system-launch-arrow--music" aria-hidden="true">→</span>
-                            </span>
-                            <strong class="system-launch-title">Listening Atlas</strong>
-                            <span class="system-launch-copy">Explore a decade of listening through artists, sonic trends, platform overlap and the weighted all-time Love Index.</span>
-                            <span class="system-launch-cta">Open atlas</span>
-                        </a>
-                    </div>
-                </section>
             </div>
 
             <div class="hero-visual" aria-hidden="true">
@@ -230,6 +203,47 @@
                     <div class="signal-live"><span></span> LIVE FIELD</div>
                 </div>
             </div>
+
+        <section id="lab" class="system-launch-stack" aria-labelledby="projects-heading">
+            <div class="system-launch-intro">
+                <h2 class="system-launch-kicker" id="projects-heading">Featured projects</h2>
+                <p class="system-launch-explainer">Explore a football club through player data and a decade of listening through music rankings.</p>
+            </div>
+            <div class="system-launch-grid">
+                <a class="system-launch-button fut-launch-button" href="fut/">
+                    <span class="system-launch-accent" aria-hidden="true"></span>
+                <svg class="project-illustration" viewBox="0 0 180 140" fill="none" aria-hidden="true" focusable="false">
+                  <rect x="12" y="13" width="156" height="114" rx="8" stroke="currentColor"/>
+                  <path d="M90 13V127 M12 42H44V98H12 M168 42H136V98H168 M12 55H25V85H12 M168 55H155V85H168" stroke="currentColor"/>
+                  <circle cx="90" cy="70" r="23" stroke="currentColor"/>
+                  <path d="M44 85L90 70L136 55 M44 55L90 70L136 85" stroke="currentColor" stroke-dasharray="3 4"/>
+                  <g fill="currentColor"><circle cx="44" cy="55" r="4"/><circle cx="44" cy="85" r="4"/><circle cx="90" cy="70" r="5"/><circle cx="136" cy="55" r="4"/><circle cx="136" cy="85" r="4"/></g>
+                </svg>
+                    <span class="system-launch-meta">
+                        <span class="system-launch-index">08 / Football data</span>
+                        <span class="system-launch-arrow" aria-hidden="true">→</span>
+                    </span>
+                    <strong class="system-launch-title">FUT Club Intelligence</strong>
+                    <span class="system-launch-copy">Explore 489 FUT players through usage, performance, evolution paths, squad depth and club-wide patterns.</span>
+                    <span class="system-launch-cta">Open system</span>
+                </a>
+                <a class="system-launch-button music-launch-button" href="music/">
+                <svg class="project-illustration" viewBox="0 0 180 140" fill="none" aria-hidden="true" focusable="false">
+                  <g stroke="currentColor"><circle cx="95" cy="70" r="57"/><circle cx="95" cy="70" r="48"/><circle cx="95" cy="70" r="39"/><circle cx="95" cy="70" r="22"/><path d="M17 70H173" stroke-dasharray="2 5"/><path d="M95 13V127" stroke-dasharray="2 5"/></g>
+                  <path d="M18 70H35L43 57L53 84L63 40L73 96L84 58L95 70L108 54L120 82L131 63L142 70H172" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+                  <circle cx="95" cy="70" r="4" fill="currentColor"/>
+                </svg>
+                    <span class="system-launch-accent" aria-hidden="true"></span>
+                    <span class="system-launch-meta">
+                        <span class="system-launch-index system-launch-index--music">09 / Music data</span>
+                        <span class="system-launch-arrow system-launch-arrow--music" aria-hidden="true">→</span>
+                    </span>
+                    <strong class="system-launch-title">Listening Atlas</strong>
+                    <span class="system-launch-copy">Explore a decade of listening through artists, sonic trends, platform overlap and the weighted all-time Love Index.</span>
+                    <span class="system-launch-cta">Open atlas</span>
+                </a>
+            </div>
+        </section>
 
             <div class="hero-meta">
                 <span>Independent digital archive</span>
