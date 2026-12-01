@@ -31,3 +31,215 @@ body, button, input, select, textarea {
   .footer-links { justify-content: flex-start; }
   .hero, .hero-copy, .hero-visual, .work-field, .constellation-shell { max-width: 100%; }
 }
+
+
+/* Wide-screen composition: 1800px+
+   The standard desktop layout remains unchanged below this breakpoint.
+   On 2K/4K displays, expand the working canvas instead of leaving the
+   1600px desktop composition floating in a large empty viewport. */
+@media (min-width: 1800px) {
+  :root {
+    --gutter: clamp(48px, 4vw, 96px);
+    --section-pad: clamp(118px, 8vw, 190px);
+  }
+
+  .section-shell,
+  .site-header,
+  .site-footer,
+  .coming-grid {
+    width: min(92vw, 2400px);
+    max-width: 2400px;
+  }
+
+  .site-header {
+    min-height: 96px;
+    gap: clamp(38px, 2.8vw, 70px);
+  }
+
+  .brand > .clyd3-mark {
+    width: 46px;
+    height: 46px;
+  }
+
+  .brand-name { font-size: 22px; }
+  .header-status { font-size: 11px; }
+  .primary-nav {
+    gap: clamp(24px, 1.8vw, 38px);
+    font-size: 14px;
+  }
+  .primary-nav a span { font-size: 9px; }
+  .site-header .theme-toggle {
+    min-height: 40px;
+    padding-inline: 12px;
+    font-size: 9px;
+  }
+
+  .hero {
+    min-height: calc(100vh - 96px);
+    grid-template-columns: minmax(0, 1.12fr) minmax(580px, .88fr);
+    gap: clamp(76px, 5vw, 150px);
+    padding-top: clamp(90px, 7vh, 132px);
+    padding-bottom: 42px;
+  }
+
+  .hero-copy { max-width: 1180px; }
+
+  .hero h1 {
+    max-width: 1160px;
+    font-size: clamp(112px, 6vw, 150px);
+    line-height: .90;
+    letter-spacing: -.058em;
+  }
+
+  .hero-intro {
+    max-width: 760px;
+    margin-top: 44px;
+    font-size: clamp(19px, 1vw, 23px);
+  }
+
+  .hero-actions {
+    margin-top: 38px;
+    gap: 32px;
+  }
+
+  .text-link { font-size: 15px; }
+
+  .hero-visual {
+    width: min(100%, 760px);
+    justify-self: center;
+  }
+
+  .signal-core.sharingan-core { width: 124px; }
+  .signal-label { font-size: 10px; }
+  .signal-live { font-size: 9px; }
+
+  .system-launch-stack {
+    width: min(100%, 1080px);
+    margin-top: 42px;
+  }
+
+  .system-launch-intro {
+    grid-template-columns: minmax(190px, .38fr) minmax(0, 1fr);
+    gap: 30px;
+    padding-bottom: 18px;
+  }
+
+  .system-launch-kicker { font-size: 9px; }
+  .system-launch-explainer {
+    max-width: 700px;
+    font-size: 14px;
+  }
+
+  .system-launch-grid { gap: 14px; margin-top: 14px; }
+
+  .system-launch-button {
+    min-height: 218px;
+    padding: 25px 26px 22px;
+  }
+
+  .system-launch-title { font-size: 22px; }
+  .system-launch-copy {
+    max-width: 430px;
+    font-size: 13px;
+  }
+  .system-launch-index,
+  .system-launch-cta { font-size: 9px; }
+
+  .hero-meta { font-size: 10px; }
+
+  .section-heading h2 {
+    font-size: clamp(64px, 4.4vw, 106px);
+  }
+
+  .work-section .section-heading h2 {
+    max-width: 980px;
+    font-size: clamp(72px, 4.8vw, 118px);
+  }
+
+  .work-section .section-note {
+    max-width: 420px;
+    font-size: 14px;
+  }
+
+  .work-field { min-height: 760px; }
+
+  .work-field::after {
+    width: 430px;
+    height: 430px;
+    box-shadow:
+      0 0 0 68px rgba(17,17,17,.010),
+      0 0 0 136px rgba(17,17,17,.006);
+  }
+
+  .work-node {
+    --connector: clamp(110px, 7vw, 170px);
+    width: min(34%, 550px);
+    min-height: 180px;
+    padding: 32px;
+  }
+
+  .work-node--data { top: 142px; }
+  .work-node--systems { top: 314px; }
+  .work-node--creative {
+    top: 486px;
+    width: min(32%, 500px);
+  }
+
+  .work-node-title { font-size: clamp(42px, 2.6vw, 60px); }
+  .work-node-description { font-size: 10px; }
+
+  .statement-section { min-height: 660px; }
+  .statement-copy { max-width: 1120px; }
+  .statement-copy .statement-lead {
+    font-size: clamp(52px, 3.5vw, 82px);
+  }
+  .statement-copy p:not(.statement-lead) {
+    max-width: 1050px;
+    font-size: clamp(38px, 2.75vw, 66px);
+  }
+  .statement-section::after {
+    width: clamp(500px, 31vw, 700px);
+  }
+
+  .coming-grid { padding-inline: var(--gutter); }
+  .coming-panel,
+  .coming-panel:first-child,
+  .dark-panel {
+    min-height: 610px;
+    padding: clamp(54px, 3.5vw, 82px);
+  }
+  .coming-panel h2 {
+    max-width: 680px;
+    font-size: clamp(68px, 4vw, 104px);
+  }
+  .coming-panel > p:not(.eyebrow) {
+    max-width: 600px;
+    font-size: 15px;
+  }
+
+  .site-footer {
+    min-height: 88px;
+    align-items: center;
+  }
+}
+
+/* Extra-wide 4K tier: grow the canvas, not the text indefinitely. */
+@media (min-width: 3000px) {
+  .section-shell,
+  .site-header,
+  .site-footer,
+  .coming-grid {
+    width: min(84vw, 2600px);
+    max-width: 2600px;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1.08fr) minmax(700px, .92fr);
+    gap: 170px;
+  }
+
+  .hero-copy { max-width: 1280px; }
+  .hero h1 { max-width: 1240px; font-size: 158px; }
+  .hero-visual { width: min(100%, 820px); }
+  .system-launch-stack { width: min(100%, 1160px); }
+}
