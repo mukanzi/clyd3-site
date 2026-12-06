@@ -117,6 +117,7 @@
     <link rel="stylesheet" href="css/site-accessibility.css?v=1">
     <link rel="stylesheet" href="css/featured-projects.css?v=1">
   <link rel="stylesheet" href="css/modern.css?v=1">
+<link rel="stylesheet" href="css/editorial.css?v=1">
 </head>
 <body class="clyd3-home">
     <a class="skip-link" href="#top">Skip to main content</a>
@@ -159,7 +160,7 @@
                     An evolving archive of work, experiments, photographs and things worth remembering.
                 </p>
                 <div class="hero-actions">
-                    <a class="text-link" href="#lab">Explore the projects <span aria-hidden="true">↘</span></a>
+                    <a class="text-link" href="#index">Explore the collection <span aria-hidden="true">↘</span></a>
                     <a class="text-link muted" href="#about">About this space <span>→</span></a>
                 </div>
             </div>
@@ -206,7 +207,7 @@
 
         <section id="lab" class="system-launch-stack" aria-labelledby="projects-heading">
             <div class="system-launch-intro">
-                <h2 class="system-launch-kicker" id="projects-heading">Featured projects</h2>
+                <h2 class="system-launch-kicker" id="projects-heading">Featured collection</h2>
                 <p class="system-launch-explainer">Explore a football club through player data and a decade of listening through music rankings.</p>
             </div>
             <div class="system-launch-grid">
@@ -252,56 +253,30 @@
             </div>
         </section>
 
-        <section class="index-section section-shell" id="index">
-            <div class="section-heading reveal">
-                <p class="eyebrow"><span>002</span> INDEX</p>
-                <h2>Four ways into the system.</h2>
-            </div>
-
-            <div class="constellation-shell reveal">
-                <div class="constellation-stage" aria-label="CLYD3 content constellation">
-                    <div class="constellation-crosshair" aria-hidden="true"></div>
-                    <span class="constellation-coordinates constellation-coordinates--a" aria-hidden="true">FIELD / INDEX 04</span>
-                    <span class="constellation-coordinates constellation-coordinates--b" aria-hidden="true">SIGNAL / C3</span>
-                    <span class="constellation-coordinates constellation-coordinates--c" aria-hidden="true">● NAV / ACTIVE</span>
-
-                    <div class="constellation-core" aria-hidden="true">
-                        <div class="constellation-core-inner">
-                            <strong>C3</strong>
-                            <span>Index</span>
-                        </div>
-                    </div>
-
-                    <a class="constellation-node constellation-node--left" href="#work">
-                        <div class="constellation-node-meta"><span>01</span><span>Selected work</span></div>
-                        <h3>Work</h3>
-                        <p>Projects, systems, analysis and things made to solve real problems.</p>
-                        <span class="constellation-node-arrow">↗</span>
-                    </a>
-
-                    <a class="constellation-node constellation-node--top" href="#archive">
-                        <div class="constellation-node-meta"><span>03</span><span>Visual archive</span></div>
-                        <h3>Archive</h3>
-                        <p>Photography, visual observations and fragments collected over time.</p>
-                        <span class="constellation-node-arrow">↗</span>
-                    </a>
-
-                    <a class="constellation-node constellation-node--right" href="#notes">
-                        <div class="constellation-node-meta"><span>04</span><span>Thinking aloud</span></div>
-                        <h3>Notes</h3>
-                        <p>Short essays, questions, frameworks and things worth remembering.</p>
-                        <span class="constellation-node-arrow">↗</span>
-                    </a>
-
-                    <a class="constellation-node constellation-node--bottom constellation-node--lab" href="#lab">
-                        <div class="constellation-node-meta"><span>02</span><span>Interactive projects</span></div>
-                        <h3>Projects</h3>
-                        <p>Explore Listening Atlas and FUT Club Intelligence.</p>
-                        <span class="constellation-node-arrow">↗</span>
-                    </a>
-                </div>
-            </div>
-        </section>
+        <section class="editorial-shelf section-shell" id="index" aria-labelledby="shelf-heading">
+  <div class="shelf-heading"><div><p class="eyebrow"><span>002</span> THE COLLECTION</p><h2 id="shelf-heading">Explore the archive.</h2></div><p>Work, experiments and things worth remembering, collected in one place.</p></div>
+  <div class="shelf-controls">
+    <div class="shelf-filters" role="group" aria-label="Filter collection">
+      <button type="button" data-filter="all" aria-pressed="true">All <span>7</span></button>
+      <button type="button" data-filter="projects" aria-pressed="false">Projects <span>2</span></button>
+      <button type="button" data-filter="work" aria-pressed="false">Work <span>3</span></button>
+      <button type="button" data-filter="culture" aria-pressed="false">Culture <span>2</span></button>
+    </div>
+    <label class="shelf-search">Search collection <input type="search" id="shelf-search" placeholder="Search titles or topics…" autocomplete="off"></label>
+    <button type="button" id="shelf-surprise">✦ Surprise me</button>
+  </div>
+  <p id="shelf-count" class="shelf-count" role="status">7 entries</p>
+  <div class="shelf-grid">
+    <a class="shelf-card" data-category="projects" href="music/"><span class="shelf-art art-record" aria-hidden="true"><i></i></span><span class="shelf-type">01 / Music data · Interactive</span><h3>Listening Atlas</h3><p>A decade of listening, sonic trends and the weighted Love Index.</p><span class="shelf-end">Explore atlas ↗</span></a>
+    <a class="shelf-card" data-category="projects" href="fut/"><span class="shelf-art art-pitch" aria-hidden="true"><i></i></span><span class="shelf-type">02 / Football data · Interactive</span><h3>FUT Club Intelligence</h3><p>Player usage, performance, evolution paths and squad depth.</p><span class="shelf-end">Explore system ↗</span></a>
+    <a class="shelf-card" data-category="work" href="#work"><span class="shelf-art art-data" aria-hidden="true"><i></i></span><span class="shelf-type">03 / Evidence · Practice</span><h3>Data &amp; Impact</h3><p>Analysis, evidence and decision support.</p><span class="shelf-end">View practice ↗</span></a>
+    <a class="shelf-card" data-category="work" href="#work"><span class="shelf-type">04 / Infrastructure · Practice</span><h3>Digital Systems</h3><p>Tools, workflows and infrastructure.</p><span class="shelf-end">View practice ↗</span></a>
+    <a class="shelf-card" data-category="work" href="#work"><span class="shelf-type">05 / Interaction · Practice</span><h3>Creative Experiments</h3><p>Web, visual systems and interaction.</p><span class="shelf-end">View practice ↗</span></a>
+    <a class="shelf-card" data-category="culture" href="#archive"><span class="shelf-type">06 / Photography · In development</span><h3>Images as memory.</h3><p>A quiet, chronological visual archive.</p><span class="shelf-end">About the archive ↗</span></a>
+    <a class="shelf-card" data-category="culture" href="#notes"><span class="shelf-type">07 / Writing · In development</span><h3>Thinking in public.</h3><p>Observations, essays and useful frameworks.</p><span class="shelf-end">About the notes ↗</span></a>
+  </div>
+  <p id="shelf-empty" hidden>No matching entries. Try another search or category.</p>
+</section>
 
         <section class="work-section section-shell" id="work">
             <div class="section-heading split-heading reveal">
@@ -405,5 +380,6 @@
 
     <script src="js/main.js?v=2"></script>
     <script src="js/liquid-glass.js?v=2"></script>
+<script src="js/editorial.js?v=1" defer></script>
 </body>
 </html>

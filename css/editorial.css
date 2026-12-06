@@ -1,0 +1,40 @@
+/* Editorial collection: homepage only, using shared theme tokens. */
+.clyd3-home .hero {min-height:0;gap:clamp(24px,3vw,48px);padding-top:clamp(36px,5vw,76px)}
+.clyd3-home .hero h1 {font-family:Georgia,serif;font-weight:400;font-size:clamp(42px,5vw,88px);line-height:1.04;letter-spacing:-.055em}
+.clyd3-home .hero-serif {font-family:Georgia,serif}
+.clyd3-home .hero-visual {width:min(100%,340px)}
+.clyd3-home .system-launch-button {border-radius:4px;background:var(--paper);box-shadow:none;min-height:220px}
+.clyd3-home .system-launch-title {font-family:Georgia,serif;font-weight:400}
+.clyd3-home .editorial-shelf {padding-block:clamp(48px,7vw,100px);border-bottom:1px solid var(--line)}
+.shelf-heading {display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
+.shelf-heading .eyebrow {margin-bottom:12px}
+.shelf-heading h2 {font:400 clamp(38px,5vw,72px)/1.05 Georgia,serif;letter-spacing:-.045em;margin:0}
+.shelf-heading>p {max-width:34ch;color:var(--soft-ink);line-height:1.5;margin:0}
+.shelf-controls {display:flex;flex-wrap:wrap;align-items:end;gap:12px;padding:16px 0;border-block:1px solid var(--line)}
+.shelf-filters {display:flex;flex-wrap:wrap;gap:5px;margin-right:auto}
+.shelf-controls button,.shelf-controls input {font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:10px 14px}
+.shelf-controls button {cursor:pointer}
+.shelf-controls button[aria-pressed=true] {background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.shelf-filters span {font:11px 'DM Mono',monospace;opacity:.8}
+.shelf-search {display:grid;gap:4px;font:11px 'DM Mono',monospace;color:var(--soft-ink)}
+.shelf-search input {font:15px Ubuntu,sans-serif;max-width:100%;width:240px}
+.shelf-count,.shelf-type,.shelf-end {font:11px/1.5 'DM Mono',monospace;letter-spacing:.035em}
+.shelf-count {color:var(--soft-ink);margin:16px 0}
+.shelf-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.shelf-card {display:flex;flex-direction:column;min-width:0;padding:20px;border:1px solid var(--line);background:var(--paper);border-radius:4px;min-height:180px;transition:border-color .2s}
+.shelf-card:hover,.shelf-card:focus-visible {border-color:var(--teal)}
+.shelf-card[hidden],#shelf-empty[hidden] {display:none!important}
+.shelf-card h3 {font:400 clamp(24px,2.5vw,38px)/1.12 Georgia,serif;letter-spacing:-.035em;margin:12px 0 8px}
+.shelf-card p {color:var(--soft-ink);font-size:15px;line-height:1.5;margin:0 0 20px}
+.shelf-type {color:var(--soft-ink);text-transform:uppercase}
+.shelf-end {margin-top:auto;color:var(--ink)}
+.shelf-art {height:clamp(110px,14vw,200px);display:grid;place-items:center;margin-bottom:20px;overflow:hidden;background:color-mix(in srgb,var(--teal) 10%,var(--paper));color:var(--teal)}
+.shelf-art i {display:block}
+.art-record {background:color-mix(in srgb,var(--crimson) 11%,var(--paper));color:var(--crimson)}
+.art-record i {width:100px;aspect-ratio:1;border-radius:50%;border:1px solid currentColor;background:repeating-radial-gradient(circle,currentColor 0 1px,transparent 1px 8px)}
+.art-pitch i {width:72%;height:70%;border:1px solid currentColor;position:relative;background:linear-gradient(90deg,transparent 49.6%,currentColor 50%,transparent 50.4%)}
+.art-pitch i:after {content:'';position:absolute;left:50%;top:50%;width:25%;aspect-ratio:1;border:1px solid currentColor;border-radius:50%;transform:translate(-50%,-50%)}
+.art-data i {width:70%;height:65%;background:linear-gradient(90deg,currentColor 0 15%,transparent 15% 22%,currentColor 22% 37%,transparent 37% 44%,currentColor 44% 59%,transparent 59% 66%,currentColor 66% 81%,transparent 81% 88%,currentColor 88%);clip-path:polygon(0 65%,20% 65%,20% 40%,42% 40%,42% 55%,64% 55%,64% 20%,86% 20%,86% 0,100% 0,100% 100%,0 100%)}
+@media(max-width:900px){.shelf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.shelf-grid{grid-template-columns:1fr}.shelf-heading{display:block}.shelf-heading>p{margin-top:12px}.shelf-search{width:100%}.shelf-search input{width:100%}.clyd3-home .hero-visual{width:min(65vw,240px)}}
+@media(prefers-reduced-motion:reduce){.shelf-card{transition:none}}
