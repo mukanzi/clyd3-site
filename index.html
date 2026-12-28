@@ -117,6 +117,7 @@
     <link rel="stylesheet" href="css/site-accessibility.css?v=1">
     <link rel="stylesheet" href="css/featured-projects.css?v=1">
   <link rel="stylesheet" href="css/modern.css?v=1">
+  <link rel="stylesheet" href="css/camera-glass.css?v=1">
 </head>
 <body class="clyd3-home">
     <a class="skip-link" href="#top">Skip to main content</a>
@@ -164,45 +165,32 @@
                 </div>
             </div>
 
-            <div class="hero-visual" aria-hidden="true">
-                <div class="signal-field" data-parallax>
-                    <div class="signal-grid"></div>
-                    <div class="signal-ring ring-outer"></div>
-                    <div class="signal-ring ring-1"></div>
-                    <div class="signal-ring ring-2"></div>
-                    <div class="signal-ring ring-3"></div>
-                    <div class="signal-axis axis-x"></div>
-                    <div class="signal-axis axis-y"></div>
-                    <div class="signal-diagonal diagonal-a"></div>
-                    <div class="signal-diagonal diagonal-b"></div>
-                    <div class="signal-sweep"></div>
-
-                    <svg class="signal-links" viewBox="0 0 100 100" preserveAspectRatio="none">
-                        <line x1="25" y1="50" x2="50" y2="25"></line>
-                        <line x1="50" y1="25" x2="77" y2="50"></line>
-                        <line x1="77" y1="50" x2="50" y2="78"></line>
-                        <line x1="50" y1="78" x2="25" y2="50"></line>
-                    </svg>
-
-                    <span class="signal-node node-a" data-depth="0.9"></span>
-                    <span class="signal-node node-b" data-depth="1.2"></span>
-                    <span class="signal-node node-c" data-depth="0.7"></span>
-                    <span class="signal-node node-d" data-depth="1.0"></span>
-                    <span class="signal-node node-e" data-depth="0.5"></span>
-                    <span class="signal-node node-f" data-depth="1.35"></span>
-
-                    <div class="signal-label label-a">03° / NW</div>
-                    <div class="signal-label label-b">FIELD / 26</div>
-                    <div class="signal-label label-c">NODE / ACTIVE</div>
-                    <div class="signal-label cursor-coordinates">X +000 / Y +000</div>
-
-                    <div class="signal-core sharingan-core">
-                        <img class="sharingan-image" src="assets/mangekyo-threeblade.svg?v=4" alt="" draggable="false">
-                    </div>
-
-                    <div class="signal-live"><span></span> LIVE FIELD</div>
+            
+            <div class="hero-visual c3-camera" aria-label="Interactive camera-inspired viewfinder">
+                <div class="c3-camera-top">
+                    <div class="c3-camera-brand"><img src="assets/mangekyo-threeblade.svg?v=4" alt="" width="30" height="30"><span>CLYD3 <small> / VIEWFINDER</small></span></div>
+                    <span class="c3-camera-live"><i></i> LIVE PREVIEW</span>
                 </div>
+                <figure class="c3-viewfinder" id="c3-viewfinder">
+                    <div class="c3-photo-wrap"><img id="c3-photo" src="assets/images/maasai-mara-concept.jpg" alt="Golden dawn over the Maasai Mara, with an acacia tree and wildlife in the distant grasslands" width="1440" height="810" fetchpriority="high"></div>
+                    <div class="c3-view-grid" aria-hidden="true"></div>
+                    <div class="c3-focus" aria-hidden="true"></div>
+                    <div class="c3-frame-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                    <div class="c3-view-top"><span>AF-S</span><span>16:9 · PREVIEW</span></div>
+                    <figcaption><strong>In the quiet of first light.</strong><span>Maasai Mara · AI-generated concept image</span></figcaption>
+                    <div class="c3-view-bottom"><span>EXPOSURE <output id="c3-ev-readout">0.0 EV</output></span><span id="c3-focal-readout">35mm</span></div>
+                </figure>
+                <div class="c3-camera-controls">
+                    <div class="c3-control"><label for="c3-focus-range">FOCAL LENGTH <output id="c3-focus-output">35mm</output></label><input type="range" id="c3-focus-range" min="0" max="4" step="1" value="1"></div>
+                    <div class="c3-control"><label for="c3-exposure-range">EXPOSURE <output id="c3-exposure-output">0.0 EV</output></label><input type="range" id="c3-exposure-range" min="-2" max="2" step="0.25" value="0"></div>
+                    <div class="c3-camera-toggles"><button type="button" id="c3-grid-toggle" aria-pressed="true">Grid</button><button type="button" id="c3-mono-toggle" aria-pressed="false">B&amp;W</button><button type="button" id="c3-reset">Reset</button></div>
+                </div>
+                <nav class="c3-mode-dial" aria-label="Viewfinder navigation">
+                    <a href="#work">Work</a><a href="#lab">Projects</a><a href="#archive">Archive</a><a href="#notes">Notes</a>
+                </nav>
             </div>
+
+
 
         <section id="lab" class="system-launch-stack" aria-labelledby="projects-heading">
             <div class="system-launch-intro">
@@ -255,52 +243,17 @@
         <section class="index-section section-shell" id="index">
             <div class="section-heading reveal">
                 <p class="eyebrow"><span>002</span> INDEX</p>
-                <h2>Four ways into the system.</h2>
+                <h2>Through different lenses.</h2>
             </div>
 
-            <div class="constellation-shell reveal">
-                <div class="constellation-stage" aria-label="CLYD3 content constellation">
-                    <div class="constellation-crosshair" aria-hidden="true"></div>
-                    <span class="constellation-coordinates constellation-coordinates--a" aria-hidden="true">FIELD / INDEX 04</span>
-                    <span class="constellation-coordinates constellation-coordinates--b" aria-hidden="true">SIGNAL / C3</span>
-                    <span class="constellation-coordinates constellation-coordinates--c" aria-hidden="true">● NAV / ACTIVE</span>
+            
+            <nav class="c3-contact-sheet reveal" aria-label="Explore the CLYD3 index">
+              <a class="c3-contact-frame c3-frame-work" href="#work"><span>Selected work</span><h3>Work</h3><p>Projects, systems, analysis and things made to solve real problems.</p><b>Explore work</b></a>
+              <a class="c3-contact-frame c3-frame-projects" href="#lab"><span>Interactive projects</span><h3>Projects</h3><p>Explore Listening Atlas and FUT Club Intelligence.</p><b>Explore projects</b></a>
+              <a class="c3-contact-frame c3-frame-archive" href="#archive"><span>Visual archive</span><h3>Archive</h3><p>Photography, visual observations and fragments collected over time.</p><b>Explore archive</b></a>
+              <a class="c3-contact-frame c3-frame-notes" href="#notes"><span>Thinking aloud</span><h3>Notes</h3><p>Short essays, questions, frameworks and things worth remembering.</p><b>Explore notes</b></a>
+            </nav>
 
-                    <div class="constellation-core" aria-hidden="true">
-                        <div class="constellation-core-inner">
-                            <strong>C3</strong>
-                            <span>Index</span>
-                        </div>
-                    </div>
-
-                    <a class="constellation-node constellation-node--left" href="#work">
-                        <div class="constellation-node-meta"><span>01</span><span>Selected work</span></div>
-                        <h3>Work</h3>
-                        <p>Projects, systems, analysis and things made to solve real problems.</p>
-                        <span class="constellation-node-arrow">↗</span>
-                    </a>
-
-                    <a class="constellation-node constellation-node--top" href="#archive">
-                        <div class="constellation-node-meta"><span>03</span><span>Visual archive</span></div>
-                        <h3>Archive</h3>
-                        <p>Photography, visual observations and fragments collected over time.</p>
-                        <span class="constellation-node-arrow">↗</span>
-                    </a>
-
-                    <a class="constellation-node constellation-node--right" href="#notes">
-                        <div class="constellation-node-meta"><span>04</span><span>Thinking aloud</span></div>
-                        <h3>Notes</h3>
-                        <p>Short essays, questions, frameworks and things worth remembering.</p>
-                        <span class="constellation-node-arrow">↗</span>
-                    </a>
-
-                    <a class="constellation-node constellation-node--bottom constellation-node--lab" href="#lab">
-                        <div class="constellation-node-meta"><span>02</span><span>Interactive projects</span></div>
-                        <h3>Projects</h3>
-                        <p>Explore Listening Atlas and FUT Club Intelligence.</p>
-                        <span class="constellation-node-arrow">↗</span>
-                    </a>
-                </div>
-            </div>
         </section>
 
         <section class="work-section section-shell" id="work">
@@ -405,5 +358,6 @@
 
     <script src="js/main.js?v=2"></script>
     <script src="js/liquid-glass.js?v=2"></script>
+    <script src="js/camera-viewfinder.js?v=1"></script>
 </body>
 </html>

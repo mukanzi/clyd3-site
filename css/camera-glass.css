@@ -1,0 +1,102 @@
+
+/* CLYD3 / Camera glass. A shared material layer; no external dependencies. */
+body.clyd3-home {
+  --c3-glass: rgba(247,248,250,.64);
+  --c3-edge: rgba(29,35,44,.15);
+  --c3-highlight: rgba(255,255,255,.73);
+  --c3-shadow: rgba(24,29,38,.10);
+  background: radial-gradient(ellipse at 77% 9%, rgba(13,124,120,.10), transparent 37%), radial-gradient(ellipse at 8% 54%,rgba(166,61,69,.06),transparent 39%), var(--paper);
+}
+html[data-theme="dark"] body.clyd3-home { --c3-glass:rgba(27,31,37,.74);--c3-edge:rgba(213,225,239,.17);--c3-highlight:rgba(255,255,255,.10);--c3-shadow:rgba(0,0,0,.28); }
+body.clyd3-home .site-header,html[data-theme="dark"] body.clyd3-home .site-header.liquid-glass-surface {
+  background-color:var(--c3-glass); border:1px solid var(--c3-edge);border-radius:0 0 18px 18px;
+  backdrop-filter:blur(26px) saturate(1.28);-webkit-backdrop-filter:blur(26px) saturate(1.28);
+  box-shadow:inset 0 1px 0 var(--c3-highlight),0 8px 30px var(--c3-shadow);
+}
+body.clyd3-home .site-header .primary-nav a span {display:none}
+body.clyd3-home .site-header .brand {letter-spacing:.14em}
+body.clyd3-home .hero {grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(26px,3.5vw,68px);align-items:center;}
+body.clyd3-home .hero h1 {font-size:clamp(48px,5vw,104px);line-height:1.02;letter-spacing:-.055em}
+body.clyd3-home .hero-visual.c3-camera {width:100%;max-width:850px;display:flex;flex-direction:column;justify-content:flex-start;gap:12px;position:relative;isolation:isolate;aspect-ratio:auto;min-width:0;padding:clamp(12px,1.5vw,20px);border-radius:21px;border:1px solid #667074;background:linear-gradient(150deg,rgba(51,57,65,.98),rgba(15,18,23,.97) 65%);color:#f3f5f4;box-shadow:inset 0 1px 0 #ffffff30,0 23px 56px #0004;overflow:hidden}
+.c3-camera-top,.c3-camera-brand,.c3-camera-live {display:flex;align-items:center;gap:8px}
+.c3-camera-top {justify-content:space-between;gap:10px;flex-wrap:wrap}
+.c3-camera-brand {font:500 13px/1.3 'DM Mono',monospace;letter-spacing:.055em}
+.c3-camera-brand img {display:block;border:1px solid #ffffff31;border-radius:50%;background:#101316;padding:3px}
+.c3-camera-brand small,.c3-camera-live {font:400 11px/1.4 'DM Mono',monospace;color:#d4d9dc}
+.c3-camera-live i{background:#79d6c7;border-radius:50%;width:7px;height:7px;box-shadow:0 0 10px #79d6c788}
+.c3-viewfinder{position:relative;isolation:isolate;margin:0;aspect-ratio:16/10;min-height:200px;width:100%;overflow:hidden;border:4px solid #090c0e;border-radius:10px;background:#141815;box-shadow:0 0 0 1px #ffffff25,inset 0 0 20px #000}
+.c3-photo-wrap,.c3-view-grid,.c3-frame-corners{position:absolute;inset:0}
+.c3-photo-wrap{overflow:hidden}
+.c3-photo-wrap img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transform-origin:58% 48%;transform:scale(var(--c3-zoom,1));filter:brightness(var(--c3-exposure,1)) grayscale(var(--c3-mono,0));transition:transform 300ms ease,filter 240ms ease;max-width:none}
+.c3-viewfinder::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#000a 0%,transparent 42%,transparent 80%,#0006 100%);z-index:1}
+.c3-view-grid{z-index:2;pointer-events:none;background:linear-gradient(90deg,transparent 33.1%,#fff6 33.33%,transparent 33.55%,transparent 66.4%,#fff6 66.67%,transparent 66.9%),linear-gradient(0deg,transparent 33.1%,#fff6 33.33%,transparent 33.55%,transparent 66.4%,#fff6 66.67%,transparent 66.9%)}
+.c3-viewfinder.no-grid .c3-view-grid{display:none}
+.c3-focus{position:absolute;left:50%;top:50%;width:15%;height:19%;transform:translate(-50%,-50%);z-index:2;border:1px solid #a9e3db;box-shadow:0 0 7px #6de4c244;pointer-events:none}
+.c3-focus::after{content:"+";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#a9e3db;font:16px monospace}
+.c3-frame-corners{inset:11px;z-index:2;pointer-events:none}
+.c3-frame-corners i{position:absolute;width:18px;height:18px;border:solid #f6f9f6;border-width:0}
+.c3-frame-corners i:nth-child(1){top:0;left:0;border-top-width:1px;border-left-width:1px}.c3-frame-corners i:nth-child(2){top:0;right:0;border-top-width:1px;border-right-width:1px}.c3-frame-corners i:nth-child(3){bottom:0;left:0;border-bottom-width:1px;border-left-width:1px}.c3-frame-corners i:nth-child(4){bottom:0;right:0;border-bottom-width:1px;border-right-width:1px}
+.c3-view-top,.c3-view-bottom{position:absolute;z-index:3;left:23px;right:23px;display:flex;align-items:center;justify-content:space-between;gap:7px;font:400 11px/1.3 'DM Mono',monospace;color:white;text-shadow:0 1px 4px #000}
+.c3-view-top{top:23px}.c3-view-bottom{bottom:20px;color:#e0f0e9}
+.c3-view-top span:first-child{padding:3px 6px;border:1px solid #fff9;border-radius:3px}
+.c3-viewfinder figcaption{position:absolute;z-index:3;left:23px;right:23px;bottom:43px;color:white;text-shadow:0 2px 6px #000}
+.c3-viewfinder figcaption strong{display:block;font:500 clamp(19px,2vw,29px)/1.14 'Ubuntu',sans-serif;letter-spacing:-.025em}
+.c3-viewfinder figcaption span{display:block;font:400 12px/1.4 'Ubuntu',sans-serif;margin-top:4px}
+.c3-camera-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;border:1px solid #ffffff22;border-radius:13px;padding:12px;background:linear-gradient(120deg,#ffffff15,#ffffff04);box-shadow:inset 0 1px 0 #ffffff12}
+.c3-control {min-width:0;display:grid;gap:4px}
+.c3-control label {display:flex;align-items:center;justify-content:space-between;gap:4px;font:400 10px/1.3 'DM Mono',monospace;color:#c3c9cd;flex-wrap:wrap}
+.c3-control output{color:#fff;font-size:13px}
+.c3-control input[type=range]{width:100%;margin:0;min-height:28px;accent-color:#7bcfc4}
+.c3-camera-toggles{grid-column:1/-1;display:flex;gap:8px}
+.c3-camera-toggles button{flex:1;border:1px solid #ffffff35;border-radius:8px;padding:8px 5px;min-height:40px;background:#ffffff09;color:#f2f4f5;cursor:pointer}
+.c3-camera-toggles button[aria-pressed="true"]{background:#78c9be19;border-color:#78c9be;color:#a6e4dc}
+.c3-camera button:focus-visible,.c3-camera a:focus-visible,.c3-camera input:focus-visible{outline:2px solid #7bd5ca;outline-offset:3px}
+.c3-mode-dial{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.c3-mode-dial a{min-height:43px;display:flex;align-items:center;justify-content:center;border:1px solid #ffffff32;border-radius:8px;text-decoration:none;color:#f2f4f4;background:linear-gradient(180deg,#ffffff16,#ffffff05);font:500 12px/1.2 'Ubuntu',sans-serif;position:relative}
+.c3-mode-dial a:hover,.c3-mode-dial a:focus-visible{border-color:#dc5964;background:#dc59641a}
+.c3-mode-dial a::before{content:"";width:4px;height:11px;background:#909a9c;border-radius:1px;margin-right:7px}.c3-mode-dial a:hover::before{background:#e76a74}
+body.clyd3-home .system-launch-button,html[data-theme="dark"] body.clyd3-home .system-launch-button.liquid-glass-surface,body.clyd3-home .work-node,html[data-theme="dark"] body.clyd3-home .work-node.liquid-glass-surface {
+  background-color:var(--c3-glass);border:1px solid var(--c3-edge);backdrop-filter:blur(18px) saturate(1.18);-webkit-backdrop-filter:blur(18px) saturate(1.18);box-shadow:inset 0 1px 0 var(--c3-highlight),0 15px 38px var(--c3-shadow);border-radius:16px;
+}
+body.clyd3-home .system-launch-button {background-image:radial-gradient(circle at var(--glass-x,75%) var(--glass-y,20%),var(--c3-highlight),transparent 46%),linear-gradient(135deg,color-mix(in srgb,var(--project-accent) 10%,transparent),transparent 54%)}
+body.clyd3-home .system-launch-button:hover{border-color:var(--project-accent)}
+body.clyd3-home .system-launch-kicker{font:500 clamp(23px,2.4vw,38px)/1.1 'Ubuntu',sans-serif !important}
+.c3-contact-sheet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:14px;border-radius:20px;background:linear-gradient(135deg,#24282d,#14171b);border:1px solid #656c73;box-shadow:0 16px 44px var(--c3-shadow);position:relative}
+.c3-contact-frame{min-width:0;min-height:225px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:21px 18px;position:relative;overflow:hidden;text-decoration:none;color:#f1f5f3;border-radius:10px;background:linear-gradient(145deg,#ffffff15,#ffffff04);border:1px solid #ffffff28;box-shadow:inset 0 1px 0 #ffffff15;transition:border-color .2s,transform .2s}
+.c3-contact-frame::before{content:"";position:absolute;inset:8px;pointer-events:none;background:linear-gradient(#79cfc4,#79cfc4) left top/13px 1px no-repeat,linear-gradient(#79cfc4,#79cfc4) left top/1px 13px no-repeat,linear-gradient(#79cfc4,#79cfc4) right bottom/13px 1px no-repeat,linear-gradient(#79cfc4,#79cfc4) right bottom/1px 13px no-repeat;opacity:.55}
+.c3-contact-frame:hover,.c3-contact-frame:focus-visible{border-color:#72c7bf;transform:translateY(-3px)}
+.c3-contact-frame span{font:400 11px/1.4 'DM Mono',monospace;text-transform:uppercase;color:#c1dbd7;letter-spacing:.04em}
+.c3-contact-frame h3{font:500 clamp(24px,2.5vw,40px)/1.02 'Ubuntu',sans-serif;margin:0;letter-spacing:-.04em}
+.c3-contact-frame p{font:400 14px/1.45 'Ubuntu',sans-serif!important;margin:0;color:#d8dce0}
+.c3-contact-frame b{font:500 12px/1.4 'Ubuntu',sans-serif;color:#a1ddd4;margin-top:auto}
+.c3-frame-projects,.c3-frame-notes{background:linear-gradient(145deg,#a63d452a,#ffffff03)}
+.c3-frame-archive{background:linear-gradient(0deg,#14171be8,#14171b88),url('../assets/images/maasai-mara-concept.jpg') center/cover}
+body.clyd3-home .coming-grid{gap:18px;min-height:0;grid-template-columns:repeat(2,minmax(0,1fr));}
+body.clyd3-home .coming-grid::before,body.clyd3-home .coming-grid::after,body.clyd3-home .coming-grid .coming-panel::after{display:none}
+body.clyd3-home .coming-grid .coming-panel,body.clyd3-home .coming-grid .coming-panel.liquid-glass-surface,body.clyd3-home .coming-grid .dark-panel {
+  padding:clamp(24px,3vw,46px);min-height:350px;overflow:hidden;justify-content:center;border-radius:20px;border:1px solid var(--c3-edge)!important;background-color:var(--c3-glass)!important;background-image:linear-gradient(135deg,var(--c3-highlight),transparent 55%)!important;box-shadow:inset 0 1px 0 var(--c3-highlight),0 16px 44px var(--c3-shadow)!important;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)
+}
+body.clyd3-home .coming-grid .coming-panel h2{font-size:clamp(36px,4.8vw,72px);line-height:1.03}
+body.clyd3-home .coming-grid .coming-panel .eyebrow{margin-bottom:18px}
+body.clyd3-home .coming-grid:has(.coming-panel:hover) .coming-panel:not(:hover){opacity:1}
+body.clyd3-home .hero-meta{border-color:var(--c3-edge)}
+/* Extend the lens materials to the two data projects without changing charts or data. */
+body.clyd3-atlas,body.clyd3-fut{--c3-project-glass:color-mix(in srgb,var(--paper,#f1efe8) 84%,transparent);--c3-project-line:color-mix(in srgb,var(--ink,#111) 16%,transparent)}
+body.clyd3-atlas :is(.site-header,.feature-card,.chart-card,.era-card,.track-card,.love-method-card),
+body.clyd3-fut :is(.sidebar,.panel,.kpi,.legend-feature,.c99){
+  background-color:var(--c3-project-glass);border-color:var(--c3-project-line);backdrop-filter:blur(12px) saturate(1.1);-webkit-backdrop-filter:blur(12px) saturate(1.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
+}
+@media(min-width:761px) and (max-width:1050px){body.clyd3-home .hero {grid-template-areas:"copy" "visual" "projects" "meta";grid-template-columns:minmax(0,1fr);gap:30px}body.clyd3-home .hero-visual.c3-camera{max-width:700px} .c3-contact-sheet{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+  body.clyd3-home .hero{grid-template-areas:"copy" "visual" "projects" "meta";grid-template-columns:minmax(0,1fr);gap:24px}
+  body.clyd3-home .hero h1{font-size:clamp(42px,10vw,72px)}
+  body.clyd3-home .hero-visual.c3-camera{width:100%;padding:10px;border-radius:15px}
+  .c3-viewfinder{aspect-ratio:4/3}
+  .c3-contact-sheet{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px}
+  .c3-contact-frame{padding:17px 13px;min-height:215px}
+  body.clyd3-home .coming-grid{grid-template-columns:1fr;gap:16px}
+  body.clyd3-home .coming-grid .coming-panel{min-height:260px}
+}
+@media(max-width:370px){.c3-contact-sheet{grid-template-columns:1fr}.c3-contact-frame{min-height:165px}.c3-camera-live{font-size:10px}.c3-view-top,.c3-view-bottom{font-size:10px;left:17px;right:17px}.c3-viewfinder figcaption{left:17px;right:17px}.c3-mode-dial a{font-size:11px}.c3-mode-dial a::before{display:none}}
+@media(prefers-reduced-motion:reduce){.c3-contact-frame,.c3-photo-wrap img{transition:none}.c3-contact-frame:hover{transform:none}}
+@supports not (backdrop-filter:blur(1px)){body.clyd3-home{--c3-glass:var(--paper)}}
